@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>SmartApply AI — Job Application Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">SA</span><div><strong>SmartApply AI</strong><small>Job application assistant</small></div></div>
+  <div class="top-actions"><span id="connection" class="pill">Not connected</span></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><p class="eyebrow">YOUR JOB SEARCH WORKSPACE</p><h1>Find the right jobs.<br><em>Apply with confidence.</em></h1>
+    <p class="muted">Match job listings against your experience, organize applications and prepare a focused application queue.</p></div>
+    <div class="hero-stat"><strong id="jobCount">0</strong><span>Jobs in workspace</span></div>
+  </section>
+
+  <section class="panel auth-panel">
+    <div><h2>Connect to your workspace</h2><p class="muted">Enter the API token configured in Cloudflare Pages secrets.</p></div>
+    <div class="inline"><input id="token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off"><button id="connectBtn">Connect</button></div>
+    <small class="muted">Do not share this token or commit it to GitHub.</small>
+  </section>
+
+  <section class="stats">
+    <article class="stat"><span>Jobs found</span><b id="statJobs">0</b></article>
+    <article class="stat"><span>Matching jobs</span><b id="statMatches">0</b></article>
+    <article class="stat"><span>Queued</span><b id="statQueued">0</b></article>
+    <article class="stat"><span>Completed / updated</span><b id="statDone">0</b></article>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="profile">My profile</button>
+    <button class="tab" data-tab="jobs">Find jobs</button>
+    <button class="tab" data-tab="applications">Applications</button>
+  </nav>
+
+  <section id="profile" class="tab-content">
+    <div class="section-head"><div><p class="eyebrow">01 / PROFILE</p><h2>Your career profile</h2><p class="muted">The matcher uses these fields. Keep them accurate and up to date.</p></div></div>
+    <div class="panel">
+      <div class="form-grid">
+        <label>Full name<input id="full_name" placeholder="Your name"></label>
+        <label>Email<input id="email" type="email" placeholder="you@example.com"></label>
+        <label>Experience (years)<input id="experience_years" type="number" min="0" max="60" step="0.5" value="0"></label>
+        <label>Target job titles<input id="target_titles" placeholder="PHP Developer, CakePHP Developer"></label>
+        <label>Preferred locations<input id="preferred_locations" placeholder="Hyderabad, Pune, Remote"></label>
+        <label>Minimum salary<input id="min_salary" placeholder="Optional"></label>
+        <label class="wide">Skills (comma separated)<textarea id="skills" rows="4" placeholder="PHP, CakePHP, MySQL, PostgreSQL, JavaScript"></textarea></label>
+      </div>
+      <div class="row"><button id="saveProfile">Save profile</button><span id="profileMsg" class="muted"></span></div>
+    </div>
+    <div class="panel resume-panel">
+      <div><h3>Resume file</h3><p class="muted">Upload a PDF or DOCX. The file is stored in your private Cloudflare R2 bucket.</p></div>
+      <div class="inline"><input id="resumeFile" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><button id="uploadResume" class="secondary">Upload resume</button></div>
+      <p id="resumeMsg" class="muted"></p>
+    </div>
+  </section>
+
+  <section id="jobs" class="tab-content hidden">
+    <div class="section-head"><div><p class="eyebrow">02 / DISCOVERY</p><h2>Matching job listings</h2><p class="muted">Import listings from an authorized source or add them manually.</p></div><button id="matchBtn">Match jobs</button></div>
+    <div class="panel import-panel">
+      <h3>Add a job listing</h3>
+      <div class="form-grid">
+        <label>Job title<input id="j_title" placeholder="PHP Developer"></label>
+        <label>Company<input id="j_company" placeholder="Company name"></label>
+        <label>Location<input id="j_location" placeholder="Hyderabad / Remote"></label>
+        <label>Application URL<input id="j_url" type="url" placeholder="https://..."></label>
+        <label>Minimum experience<input id="j_minexp" type="number" min="0" step="0.5"></label>
+        <label>Maximum experience<input id="j_maxexp" type="number" min="0" step="0.5"></label>
+        <label class="wide">Description and required skills<textarea id="j_description" rows="4" placeholder="Paste the job description..."></textarea></label>
+      </div>
+      <button id="addJob" class="secondary">Add listing</button>
+    </div>
+    <div class="bulkbar"><div><strong id="matchSummary">Run matching to see suitable jobs.</strong><small>Only jobs meeting the match threshold are eligible for queueing.</small></div><button id="queueAll" disabled>Queue all matching jobs</button></div>
+    <div id="jobList" class="job-list empty">Connect and add/import jobs to begin.</div>
+  </section>
+
+  <section id="applications" class="tab-content hidden">
+    <div class="section-head"><div><p class="eyebrow">03 / TRACKING</p><h2>Application tracker</h2><p class="muted">Queued jobs are prepared for you to review and complete.</p></div><button id="refreshApps" class="secondary">Refresh</button></div>
+    <div id="appList" class="job-list empty">No applications yet.</div>
+  </section>
+  <footer>SmartApply AI · Private job-search workspace · Not affiliated with Naukri.com</footer>
+</main>
+<div id="toast" role="status" class="toast"></div>
+<script src="/app.js"></script>
+</body></html>

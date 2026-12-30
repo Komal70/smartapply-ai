@@ -1,0 +1,1 @@
+export { onRequestPost } from '../jobs.js';

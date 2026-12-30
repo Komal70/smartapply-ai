@@ -1,0 +1,12 @@
+name = "smartapply-ai"
+compatibility_date = "2026-12-30"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "smartapply-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "RESUMES"
+bucket_name = "smartapply-resumes"
