@@ -5,7 +5,7 @@ pages_build_output_dir = "./public"
 [[d1_databases]]
 binding = "DB"
 database_name = "smartapply-db"
-database_id = "YOUR_D1_DATABASE_ID"
+database_id = "20619123-6929-44b8-b828-c971b1cb82b5"
 
 [[r2_buckets]]
 binding = "RESUMES"
