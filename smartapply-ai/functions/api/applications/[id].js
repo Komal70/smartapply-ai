@@ -1,4 +1,4 @@
-import { json, bodyJson } from '../lib/http.js';
+import { json, bodyJson } from '../../lib/http.js';
 const allowed=new Set(['queued','in_progress','completed','skipped','failed']);
 export async function onRequestPatch({request,env,params}) {
  const b=await bodyJson(request)||{}; if(!allowed.has(b.status)) return json({error:'Invalid status'},400);
